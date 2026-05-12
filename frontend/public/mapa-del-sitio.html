@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mapa del sitio | Consultoría Sim</title>
+    <style>
+      :root {
+        --color-fondo: #0b1220;
+        --color-superficie: #111b2e;
+        --color-borde: #243552;
+        --color-texto: #e8eef8;
+        --color-texto-suave: #94a3b8;
+        --color-accento: #38bdf8;
+        --font: "Segoe UI", system-ui, -apple-system, sans-serif;
+        --radio: 12px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: var(--font);
+        background: var(--color-fondo);
+        color: var(--color-texto);
+        line-height: 1.55;
+        padding: 2rem 1.25rem 3rem;
+      }
+      .wrap {
+        max-width: 720px;
+        margin: 0 auto;
+      }
+      h1 {
+        font-size: clamp(1.35rem, 4vw, 1.75rem);
+        margin: 0 0 0.35rem;
+        border-left: 4px solid var(--color-accento);
+        padding-left: 0.75rem;
+      }
+      .sub {
+        color: var(--color-texto-suave);
+        font-size: 0.95rem;
+        margin: 0 0 1.75rem;
+      }
+      .sub a {
+        color: var(--color-accento);
+      }
+      .mapa {
+        background: var(--color-superficie);
+        border: 1px solid var(--color-borde);
+        border-radius: var(--radio);
+        padding: 1.25rem 1.35rem 1.5rem;
+      }
+      .mapa h2 {
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--color-accento);
+        margin: 1.25rem 0 0.5rem;
+        font-weight: 600;
+      }
+      .mapa h2:first-child {
+        margin-top: 0;
+      }
+      ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      li {
+        margin: 0.35rem 0;
+        padding-left: 0.5rem;
+        border-left: 2px solid var(--color-borde);
+      }
+      li li {
+        margin-left: 0.75rem;
+        border-left-color: rgba(56, 189, 248, 0.35);
+      }
+      a {
+        color: var(--color-accento);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      .ancla {
+        font-size: 0.8rem;
+        color: var(--color-texto-suave);
+        font-weight: 400;
+        margin-left: 0.35rem;
+      }
+      .nota {
+        margin-top: 1.75rem;
+        font-size: 0.85rem;
+        color: var(--color-texto-suave);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>Mapa del sitio</h1>
+      <p class="sub">
+        Página única (anclas). Volver a la
+        <a href="/">aplicación principal</a>.
+      </p>
+
+      <nav class="mapa" aria-label="Estructura del sitio Consultoría Sim">
+        <h2>Cabecera y navegación</h2>
+        <ul>
+          <li>
+            <a href="/#inicio">Inicio</a> <span class="ancla">#inicio</span> — Hero, CTA «Solicitar información»
+          </li>
+          <li><a href="/#sobre-nosotros">Sobre nosotros</a> <span class="ancla">#sobre-nosotros</span></li>
+          <li><a href="/#mision-vision">Misión y visión</a> <span class="ancla">#mision-vision</span></li>
+          <li><a href="/#servicios">Servicios y productos</a> <span class="ancla">#servicios</span> — Tabla de servicios</li>
+          <li><a href="/#clientes">Clientes y aliados estratégicos</a> <span class="ancla">#clientes</span></li>
+          <li><a href="/#galeria">Galería y portafolio</a> <span class="ancla">#galeria</span></li>
+          <li><a href="/#testimonios">Testimonios y casos de éxito</a> <span class="ancla">#testimonios</span></li>
+          <li>
+            <a href="/#titulo-por-que-consultoria-sim">Por qué contratar a Consultoría Sim</a>
+            <span class="ancla">#titulo-por-que-consultoria-sim</span> — Vídeo (no aparece como ítem separado en el menú superior)
+          </li>
+          <li>
+            <a href="/#titulo-mapa">Nos ubicamos en</a> <span class="ancla">#titulo-mapa</span> — Mapa embebido (no aparece en el menú superior)
+          </li>
+          <li><a href="/#contacto">Contacto</a> <span class="ancla">#contacto</span> — Formulario y mensaje de envío</li>
+          <li>
+            <a href="/#legal">Legal</a> <span class="ancla">#legal</span>
+            <ul>
+              <li><a href="/#aviso-privacidad">Aviso de privacidad</a> <span class="ancla">#aviso-privacidad</span></li>
+              <li><a href="/#uso-informacion">Uso de la información</a> <span class="ancla">#uso-informacion</span></li>
+              <li><a href="/#terminos">Términos y condiciones</a> <span class="ancla">#terminos</span></li>
+            </ul>
+          </li>
+          <li><a href="/#pie">Síguenos</a> <span class="ancla">#pie</span> — Pie de página, redes y enlaces Privacidad / Términos</li>
+        </ul>
+
+        <h2>Formulario (fragmentos útiles)</h2>
+        <ul>
+          <li><a href="/#formContacto">Formulario de contacto</a> <span class="ancla">#formContacto</span></li>
+          <li><a href="/#resultado-formulario">Mensaje tras enviar</a> <span class="ancla">#resultado-formulario</span> (visible solo tras envío)</li>
+        </ul>
+      </nav>
+
+      <p class="nota">
+        En producción, sustituye el origen si sirves la app en un subdirectorio (por ejemplo
+        <code>/app/#inicio</code>). Los buscadores suelen indexar la URL base; las anclas las siguen los usuarios desde
+        este mapa o el menú.
+      </p>
+    </div>
+  </body>
+</html>

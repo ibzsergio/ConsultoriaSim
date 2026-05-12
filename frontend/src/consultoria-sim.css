@@ -1,0 +1,949 @@
+/* Consultoría Sim — estilos del sitio (importado desde ConsultoriaSim.jsx) */
+
+/* :root — variables globales reutilizables (colores, tipografía, radios) para mantener la paleta unificada */
+:root {
+  --color-fondo: #0b1220;
+  --color-superficie: #111b2e;
+  --color-superficie-alt: #162236;
+  --color-borde: #243552;
+  --color-texto: #e8eef8;
+  --color-texto-suave: #94a3b8;
+  --color-accento: #38bdf8;
+  --color-accento-2: #22d3ee;
+  --color-resalte: #f59e0b;
+  --color-ok: #34d399;
+  --font: "Segoe UI", system-ui, -apple-system, sans-serif;
+  --radio: 12px;
+  --sombra: 0 12px 40px rgba(0, 0, 0, 0.35);
+}
+
+/* html — comportamiento del scroll al usar anclas (#seccion) en la misma página */
+html {
+  scroll-behavior: smooth;
+}
+
+/* body — tipografía, colores de fondo y texto base de toda la página */
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--color-fondo);
+  color: var(--color-texto);
+  line-height: 1.6;
+}
+
+/* #root — contenedor donde React monta la app; asegura altura mínima de pantalla completa */
+#root {
+  min-height: 100vh;
+}
+
+/* a — estilo por defecto de todos los hipervínculos internos */
+a {
+  color: var(--color-accento);
+  text-decoration: none;
+}
+
+/* a:hover — feedback visual al pasar el cursor sobre enlaces */
+a:hover {
+  text-decoration: underline;
+  color: var(--color-accento-2);
+}
+
+/* img, video, iframe — evitan desbordar el ancho del contenedor y comparten esquinas redondeadas */
+img,
+video,
+iframe {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radio);
+}
+
+/* .cabecera — barra superior fija (sticky) con fondo semitransparente y borde inferior */
+.cabecera {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(11, 18, 32, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--color-borde);
+  overflow: visible;
+}
+
+/* .cabecera__inner — fila interna: logo, botón menú y nav alineados y centrados con ancho máximo */
+.cabecera__inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+/* .marca — bloque del logotipo + nombre “Consultoría Sim” en la cabecera */
+.marca {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 0.85rem;
+  color: var(--color-texto);
+  font-weight: 700;
+  font-size: clamp(1rem, 0.35vw + 0.92rem, 1.1rem);
+  overflow: visible;
+}
+
+/* .marca__titulo — nombre de la empresa siempre en un solo renglón */
+.marca__titulo {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* .marca__logo — hueco fijo en el layout; el logo crece con scale sin agrandar la barra */
+.marca__logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+/* .marca__logo img — escala visual mayor que el hueco; tono blanco y halo */
+.marca__logo img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  transform: scale(2.2);
+  transform-origin: center;
+  filter: brightness(0) invert(1) drop-shadow(0 0 12px rgba(255, 255, 255, 0.5));
+}
+
+/* .nav-toggle — botón “Menú” en móvil (oculto en escritorio; se muestra en media query) */
+.nav-toggle {
+  display: none;
+  background: var(--color-superficie-alt);
+  border: 1px solid var(--color-borde);
+  color: var(--color-texto);
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+/* .nav-principal — ocupa el espacio sobrante para alinear ítems a la derecha sin partir fila en escritorio */
+.nav-principal {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* .nav-principal ul — lista del menú: sin viñetas, en fila flexible con espaciado */
+.nav-principal ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.45rem;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+/* .nav-principal a — cada enlace del menú principal (anclas a secciones) */
+.nav-principal a {
+  color: var(--color-texto-suave);
+  font-size: clamp(0.75rem, 0.2vw + 0.7rem, 0.82rem);
+  padding: 0.3rem 0.38rem;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+/* .nav-principal a:hover — resalta el ítem del menú al pasar el cursor */
+.nav-principal a:hover {
+  background: var(--color-superficie-alt);
+  color: var(--color-accento);
+  text-decoration: none;
+}
+
+/* Escritorio: una sola fila de enlaces; si el viewport es muy estrecho, scroll horizontal fino */
+@media (min-width: 901px) {
+  .nav-principal ul {
+    flex-wrap: nowrap;
+  }
+
+  .nav-principal {
+    overflow-x: auto;
+    overflow-y: visible;
+    -webkit-overflow-scrolling: touch;
+    /* Sin barra visible (evita flechas junto al último enlace); el scroll sigue con rueda/trackpad */
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .nav-principal::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-principal a {
+    white-space: nowrap;
+  }
+}
+
+/* .contenedor — ancho máximo y márgenes del bloque principal (hero + main) */
+.contenedor {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.25rem 3rem;
+}
+
+/* .seccion — espaciado vertical entre bloques temáticos; scroll-margin evita que el sticky header tape el título al usar anclas */
+.seccion {
+  padding: 3.5rem 0;
+  scroll-margin-top: 88px;
+}
+
+/* .seccion__titulo — título h2 de cada sección con acento lateral */
+.seccion__titulo {
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  margin: 0 0 1rem;
+  color: var(--color-texto);
+  border-left: 4px solid var(--color-accento);
+  padding-left: 0.75rem;
+}
+
+/* .seccion__intro — párrafo introductorio bajo cada título de sección */
+.seccion__intro {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  color: var(--color-texto-suave);
+  margin-bottom: 1.5rem;
+  text-align: justify;
+  text-justify: inter-word;
+  text-wrap: pretty;
+  hyphens: auto;
+}
+
+/* Ubicación: frase por defecto forzada a una sola línea (desplazamiento horizontal si no cabe) */
+.seccion__intro--ubicacion-una-linea {
+  overflow-x: auto;
+  overflow-y: visible;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  text-align: start;
+  text-justify: auto;
+  hyphens: manual;
+}
+
+.seccion__intro--ubicacion-una-linea .ubicacion-intro-sin-partir {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* .seccion--video-valor — tipografía un poco más cómoda para el párrafo largo (ancho/justificación vía .seccion__intro) */
+.seccion--video-valor .seccion__intro {
+  font-size: clamp(1rem, 0.35vw + 0.95rem, 1.08rem);
+  line-height: 1.7;
+}
+
+/* .hero — franja superior de bienvenida con gradiente y ancla #inicio */
+.hero {
+  padding: 4rem 0 3rem;
+  text-align: center;
+  background: linear-gradient(165deg, var(--color-superficie) 0%, var(--color-fondo) 55%);
+  border-bottom: 1px solid var(--color-borde);
+  scroll-margin-top: 72px;
+}
+
+/* .hero h1 — titular principal responsivo dentro del hero */
+.hero h1 {
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  margin: 0 0 0.75rem;
+  line-height: 1.2;
+}
+
+/* .hero .tagline — subtítulo corto encima del h1 (márgenes propios: ya no hereda .hero p) */
+.hero .tagline {
+  color: var(--color-accento);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  margin: 1rem auto 1rem;
+}
+
+/* .hero p — párrafo descriptivo del hero (excluye .tagline; ancho del contenedor, cuerpo justificado) */
+.hero p:not(.tagline) {
+  color: var(--color-texto-suave);
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin: 1rem 0 1.5rem;
+  text-align: justify;
+  text-justify: inter-word;
+  text-wrap: pretty;
+  hyphens: auto;
+}
+
+/* Párrafo directo bajo sección que no sea intro (p. ej. enlace tras la tabla de servicios) */
+.seccion > p:not(.seccion__intro) {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  color: var(--color-texto-suave);
+  text-align: justify;
+  text-justify: inter-word;
+  text-wrap: pretty;
+  hyphens: auto;
+}
+
+/* .btn — estilo base compartido por botones y enlaces con apariencia de botón */
+.btn {
+  display: inline-block;
+  padding: 0.65rem 1.35rem;
+  border-radius: 999px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  font-family: inherit;
+}
+
+/* .btn--primario — variante del botón principal (gradiente, contraste oscuro sobre claro) */
+.btn--primario {
+  background: linear-gradient(135deg, var(--color-accento), var(--color-accento-2));
+  color: #0b1220;
+  text-decoration: none;
+}
+
+/* .btn--primario:hover — ligero brillo al interactuar (color fijo: a:hover global no debe aclarar el texto) */
+.btn--primario:hover {
+  filter: brightness(1.08);
+  text-decoration: none;
+  color: #0b1220;
+}
+
+/* .btn--primario:focus-visible — mismo contraste al navegar con teclado */
+.btn--primario:focus-visible {
+  color: #0b1220;
+  text-decoration: none;
+}
+
+/* .grid-2 — rejilla de dos columnas adaptables (Misión / Visión) */
+.grid-2 {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+/* .tarjeta — tarjeta con fondo, borde y sombra (bloques de contenido) */
+.tarjeta {
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  padding: 1.25rem;
+  box-shadow: var(--sombra);
+}
+
+/* .tarjeta h3 — título dentro de cada tarjeta */
+.tarjeta h3 {
+  margin-top: 0;
+  color: var(--color-accento);
+  font-size: 1.05rem;
+}
+
+/* .tarjeta p — cuerpo de texto al ancho de la tarjeta, justificado */
+.tarjeta p {
+  text-align: justify;
+  text-justify: inter-word;
+  text-wrap: pretty;
+  hyphens: auto;
+}
+
+/* .tabla-wrap — contenedor con scroll horizontal si la tabla es más ancha que la pantalla */
+.tabla-wrap {
+  overflow-x: auto;
+  border-radius: var(--radio);
+  border: 1px solid var(--color-borde);
+}
+
+/* table.tabla-servicios — tabla de servicios: ancho completo y celdas unidas sin doble borde */
+table.tabla-servicios {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 520px;
+  background: var(--color-superficie);
+}
+
+/* Leyenda bajo la tabla — mismo criterio de lectura que el resto del cuerpo */
+table.tabla-servicios caption {
+  text-align: justify;
+  text-justify: inter-word;
+  text-wrap: pretty;
+  hyphens: auto;
+}
+
+/* table.tabla-servicios th, td — padding y separación horizontal de cabeceras y celdas */
+table.tabla-servicios th,
+table.tabla-servicios td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+/* table.tabla-servicios th — estilo distintivo de la fila de encabezados */
+table.tabla-servicios th {
+  background: var(--color-superficie-alt);
+  color: var(--color-accento);
+  font-weight: 600;
+}
+
+/* table.tabla-servicios tr:last-child td — quita borde inferior en la última fila */
+table.tabla-servicios tr:last-child td {
+  border-bottom: none;
+}
+
+/* table.tabla-servicios tbody tr:hover — resalta la fila al pasar el cursor (lectura de tabla) */
+table.tabla-servicios tbody tr:hover {
+  background: rgba(56, 189, 248, 0.06);
+}
+
+/* .galeria — rejilla de imágenes del portafolio */
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 0.75rem;
+}
+
+/* .galeria figure — cada ítem de galería con borde y esquinas redondeadas */
+.galeria figure {
+  margin: 0;
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radio);
+  border: 1px solid var(--color-borde);
+}
+
+/* .galeria img — imagen que rellena la celda con proporción 4:3 */
+.galeria img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  display: block;
+  border-radius: 0;
+}
+
+/* .galeria figcaption — pie de foto bajo cada imagen */
+.galeria figcaption {
+  padding: 0.5rem 0.65rem;
+  font-size: 0.8rem;
+  color: var(--color-texto-suave);
+  background: var(--color-superficie-alt);
+  text-align: justify;
+  text-justify: inter-word;
+  text-wrap: pretty;
+  hyphens: auto;
+}
+
+/* .testimonio — cita en bloque con borde lateral de acento */
+.testimonio {
+  font-style: italic;
+  color: var(--color-texto-suave);
+  border-left: 3px solid var(--color-resalte);
+  padding-left: 1rem;
+  margin: 0 0 1rem;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* .testimonio-estrellas — calificación visual tipo valoración del cliente */
+.testimonio-estrellas {
+  font-style: normal;
+  letter-spacing: 0.2em;
+  color: #fbbf24;
+  font-size: 1.2rem;
+  line-height: 1.2;
+  margin-bottom: 0.65rem;
+  text-shadow: 0 0 14px rgba(251, 191, 36, 0.4);
+}
+
+/* .testimonio-texto — párrafo de la cita (mantiene cursiva del bloque) */
+.testimonio-texto {
+  margin: 0;
+  text-align: justify;
+  text-justify: inter-word;
+  text-wrap: pretty;
+  hyphens: auto;
+}
+
+/* .testimonio cite — autor o cargo debajo de la cita */
+.testimonio cite {
+  display: block;
+  margin-top: 0.5rem;
+  font-style: normal;
+  font-weight: 600;
+  color: var(--color-texto);
+}
+
+/* .seccion--contacto — título, intro y formulario centrados en el ancho del contenedor */
+.seccion--contacto {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* .form-contacto — caja del formulario de contacto (ancho limitado) */
+.form-contacto {
+  width: 100%;
+  max-width: 520px;
+  margin-left: auto;
+  margin-right: auto;
+  background: var(--color-superficie);
+  padding: 1.5rem;
+  border-radius: var(--radio);
+  border: 1px solid var(--color-borde);
+  box-sizing: border-box;
+}
+
+/* Cabecera del formulario: línea naranja + titular (referencia maqueta) */
+.form-contacto__cabecera {
+  width: fit-content;
+  max-width: 100%;
+  margin-bottom: 1.35rem;
+  text-align: start;
+}
+
+.form-contacto__pretitulo {
+  margin: 0 0 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-accento);
+}
+
+.form-contacto__linea {
+  height: 2px;
+  width: 100%;
+  margin: 0 0 0.65rem;
+  border-radius: 1px;
+  background: linear-gradient(90deg, var(--color-accento), var(--color-accento-2));
+}
+
+.form-contacto__titulo-principal {
+  margin: 0;
+  font-size: clamp(1.35rem, 3.5vw, 1.85rem);
+  font-weight: 600;
+  color: var(--color-texto);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+/* .form-contacto label — etiquetas encima de cada campo */
+.form-contacto label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.9rem;
+  color: var(--color-texto-suave);
+}
+
+/* .form-contacto input, select, textarea — campos de texto, lista y área de mensaje unificados */
+.form-contacto input,
+.form-contacto select,
+.form-contacto textarea {
+  width: 100%;
+  margin-bottom: 1rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--color-borde);
+  background: var(--color-fondo);
+  color: var(--color-texto);
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+/* .form-contacto textarea — altura mínima del mensaje y solo redimensionar en vertical */
+.form-contacto textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+/* .form-contacto button[type="submit"] — tamaño intermedio y centrado en el ancho del formulario */
+.form-contacto button[type="submit"] {
+  display: block;
+  width: fit-content;
+  margin-top: 0.5rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0.62rem 1.5rem;
+  font-size: 1rem;
+}
+
+/* Botón deshabilitado mientras se envía el correo (EmailJS) */
+.form-contacto button[type="submit"]:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  filter: grayscale(0.2);
+}
+
+/* .tarjeta--video-multimedia — ancho cómodo para el bloque de solo vídeo */
+.tarjeta--video-multimedia {
+  max-width: 720px;
+}
+
+/* .embed-youtube — contenedor 16:9 para iframe de YouTube (responsive) */
+.embed-youtube {
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  margin-top: 0.5rem;
+  border-radius: var(--radio);
+  overflow: hidden;
+  border: 1px solid var(--color-borde);
+  background: #000;
+}
+
+.embed-youtube iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  border-radius: 0;
+}
+
+/* .iframe-box — marco alrededor del mapa embebido (recorta esquinas del iframe) */
+.iframe-box {
+  border-radius: var(--radio);
+  overflow: hidden;
+  border: 1px solid var(--color-borde);
+  background: var(--color-superficie);
+  min-height: 220px;
+}
+
+/* .iframe-box iframe — mapa a ancho completo del contenedor */
+.iframe-box iframe {
+  width: 100%;
+  min-height: 220px;
+  border: 0;
+  display: block;
+  border-radius: 0;
+}
+
+/* .aliados — fila flexible de “chips” de clientes/aliados */
+.aliados {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* .aliados span — cada chip con fondo y borde */
+.aliados span {
+  background: var(--color-superficie-alt);
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--color-borde);
+  font-size: 0.9rem;
+}
+
+/* .pie — pie de página con borde superior y fondo de sección */
+.pie {
+  border-top: 1px solid var(--color-borde);
+  padding: 2rem 1.25rem;
+  background: var(--color-superficie);
+  font-size: 0.9rem;
+  color: var(--color-texto-suave);
+}
+
+/* .pie__inner — columna: redes (misma paleta que chips) + fila copyright / legales */
+.pie__inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.15rem;
+  text-align: center;
+}
+
+/* .pie__siguenos — título “Síguenos” sobre los enlaces */
+.pie__siguenos {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-texto);
+}
+
+/* .pie__redes — enlaces externos con el mismo criterio que .aliados (superficie + borde) */
+.pie__redes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+}
+
+.pie__redes a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 0.65rem;
+  min-width: 2.65rem;
+  min-height: 2.65rem;
+  background: var(--color-superficie-alt);
+  border-radius: 8px;
+  border: 1px solid var(--color-borde);
+  color: var(--color-texto-suave);
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.pie__redes-img {
+  display: block;
+}
+
+.pie__redes a:hover .pie__redes-img {
+  filter: brightness(1.15);
+}
+
+.pie__redes a:hover {
+  border-color: var(--color-accento);
+  color: var(--color-accento);
+  text-decoration: none;
+}
+
+/* .pie__lower — copyright y anclas legales en una fila en pantallas anchas */
+.pie__lower {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  text-align: left;
+}
+
+.pie__lower > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.pie__lower a {
+  color: var(--color-accento);
+  text-decoration: none;
+}
+
+.pie__lower a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+  .pie__lower {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .pie__lower > div {
+    justify-content: center;
+  }
+}
+
+/* .seccion--legal — bloque aviso / términos (título centrado + rejilla de tres columnas) */
+.seccion--legal {
+  padding-bottom: 4rem;
+}
+
+/* .legal-bloque__titulo — titular centrado sin barra lateral de .seccion__titulo */
+.legal-bloque__titulo {
+  text-align: center;
+  color: var(--color-texto);
+  font-size: clamp(1.4rem, 3vw, 1.85rem);
+  font-weight: 700;
+  margin: 0 0 2.25rem;
+  padding: 0 0.5rem;
+  line-height: 1.25;
+  border: none;
+}
+
+/* .legal-bloque — contenedor del cuerpo legal */
+.legal-bloque {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* .legal-tres-columnas — tres columnas con calle ancha; una columna en móvil */
+.legal-tres-columnas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem 2.25rem;
+  align-items: start;
+}
+
+@media (max-width: 768px) {
+  .legal-tres-columnas {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+/* .legal-column — cada tarjeta conceptual de la rejilla */
+.legal-column {
+  margin: 0;
+}
+
+/* .legal-column__cabecera — icono cian + subtítulo en fila */
+.legal-column__cabecera {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.85rem;
+}
+
+/* .legal-column__icon — contenedor del pictograma (trazo currentColor) */
+.legal-column__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  color: var(--color-accento);
+}
+
+.legal-column__icon svg {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+/* .legal-column h3 — subtítulo en color de acento (misma familia que el sitio) */
+.legal-column h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-accento);
+  line-height: 1.25;
+}
+
+/* .legal-column p — cuerpo gris suave, alineado al inicio de la columna */
+.legal-column p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--color-texto-suave);
+  text-align: start;
+  hyphens: auto;
+}
+
+/* Enlaces de navegación bajo las columnas (centrados) */
+.legal-texto__enlaces {
+  text-align: center;
+  margin-top: 2.25rem !important;
+  margin-bottom: 0 !important;
+  font-size: 0.95rem;
+  color: var(--color-texto-suave);
+}
+
+/* #resultado-formulario — mensaje tras enviar el formulario (oculto hasta que React añade .visible) */
+#resultado-formulario {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  display: none;
+}
+
+/* #resultado-formulario.visible — muestra el cuadro; ancho alineado al formulario (520px máx.) */
+#resultado-formulario.visible {
+  display: block;
+  box-sizing: border-box;
+  max-width: 520px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Éxito: caja compacta y centrada (no barra a todo el ancho de la sección) */
+#resultado-formulario.visible.exito {
+  width: fit-content;
+  text-align: center;
+  padding: 0.55rem 1.25rem;
+}
+
+/* #resultado-formulario.exito — estilo verde cuando el envío de prueba fue correcto */
+#resultado-formulario.exito {
+  background: rgba(52, 211, 153, 0.15);
+  border: 1px solid var(--color-ok);
+  color: var(--color-ok);
+}
+
+/* Errores: ancho del formulario y colores de aviso (p. ej. fallo de EmailJS) */
+#resultado-formulario.visible:not(.exito) {
+  width: 100%;
+  text-align: left;
+  background: rgba(248, 113, 113, 0.12);
+  border: 1px solid #f87171;
+  color: #fecaca;
+}
+
+/* @media (max-width: 900px) — tablets y móviles: menú hamburguesa y nav en columna */
+@media (max-width: 900px) {
+  /* .nav-toggle — muestra el botón para abrir/cerrar el menú */
+  .nav-toggle {
+    display: block;
+  }
+
+  /* .nav-principal — oculta el menú hasta que tenga la clase .is-open (controlada en React) */
+  .nav-principal {
+    width: 100%;
+    display: none;
+    order: 3;
+    flex-basis: 100%;
+  }
+
+  /* .nav-principal.is-open — despliega el menú debajo del botón */
+  .nav-principal.is-open {
+    display: block;
+  }
+
+  /* .nav-principal ul — enlaces en columna a ancho completo */
+  .nav-principal ul {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0.5rem 0 0;
+  }
+
+  /* .nav-principal a — área táctil más grande en móvil */
+  .nav-principal a {
+    display: block;
+    padding: 0.6rem 0.75rem;
+  }
+
+  /* .cabecera__inner — permite que el menú pase a la siguiente línea */
+  .cabecera__inner {
+    flex-wrap: wrap;
+  }
+}
+
+/* @media (max-width: 480px) — móviles muy estrechos: menos padding vertical */
+@media (max-width: 480px) {
+  /* .seccion — reduce espacio entre secciones */
+  .seccion {
+    padding: 2.25rem 0;
+  }
+
+  /* .hero — hero más compacto en pantallas pequeñas */
+  .hero {
+    padding: 2.5rem 0 2rem;
+  }
+
+  /* Mismo hueco compacto; escala algo menor en móvil */
+  .marca__logo {
+    width: 44px;
+    height: 44px;
+  }
+
+  .marca__logo img {
+    width: 44px;
+    height: 44px;
+    transform: scale(1.95);
+  }
+}
